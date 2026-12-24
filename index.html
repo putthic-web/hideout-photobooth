@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HIDEOUT Camera Test</title>
+<style>
+body {
+  background: #f1d9dc;
+  color: #813c49;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  padding: 20px;
+}
+video {
+  width: 100%;
+  max-width: 600px;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+  background: #222;
+  border-radius: 16px;
+  transform: scaleX(-1);
+}
+button {
+  padding: 16px 28px;
+  border: 0;
+  border-radius: 30px;
+  background: #813c49;
+  color: white;
+  font-size: 18px;
+}
+</style>
+</head>
+<body>
+
+<h1>HIDEOUT</h1>
+<h2>Camera Test V1.1</h2>
+
+<video id="camera" autoplay playsinline muted></video>
+
+<p id="status">Ready to test</p>
+<button id="start">START CAMERA</button>
+
+<script>
+const video = document.getElementById('camera');
+const status = document.getElementById('status');
+const button = document.getElementById('start');
+
+button.onclick = async () => {
+  button.disabled = true;
+  let stream;
+
+  try {
+    status.textContent = 'Opening camera...';
+
+    stream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: 'user' },
+      audio: false
+    });
+
+    video.srcObject = stream;
+    await video.play();
+
+    status.textContent = 'CAMERA PASS';
+    status.style.color = 'green';
+    button.hidden = true;
+
+  } catch (error) {
+    if (stream) {
+      stream.getTracks().forEach(t => t.stop());
+    }
+    video.srcObject = null;
+    status.textContent = error.name + ': ' + error.message;
+    status.style.color = 'red';
+    button.disabled = false;
+  }
+};
+</script>
+
+</body>
+</html>
