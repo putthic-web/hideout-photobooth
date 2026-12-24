@@ -1,10 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HIDEOUT DECEMBEER — Photo Booth V2.0</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HIDEOUT DECEMBEER — Photo Booth V2.1</title>
 <style>
 :root {
   --pink:#efd8dc;
@@ -269,8 +268,8 @@ canvas#result {
   50% { box-shadow:0 0 0 8px #803c4915; }
 }
 @keyframes print {
-  from { clip-path:inset(0 0 100% 0); }
-  to { clip-path:inset(0 0 0 0); }
+  from { transform:translateY(-105%); }
+  to { transform:translateY(0); }
 }
 @media(max-width:650px),
        (orientation:portrait) {
@@ -287,9 +286,55 @@ canvas#result {
     transition:none!important;
   }
 }
+
+/* V2.1: viewport-driven kiosk layout */
+body { min-height:100vh; min-height:100dvh; }
+main { max-width:1200px; padding: max(12px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left)); }
+.sample-photo svg { width:42%; height:75%; fill:none; stroke:#f5e9d5; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+.paper-area { overflow:visible; padding:0; }
+.paper-slot { overflow:hidden; padding:0 12px 12px; }
+canvas#result { aspect-ratio:900/2050; border:1px solid #bda98e; box-shadow:4px 6px 12px #803c4940; }
+.printer { margin:auto; max-width:340px; height:34px; padding-top:7px; box-shadow:0 3px 6px #803c4930; }
+#delivery { border:1px solid #ffffffa0; }
+#qr { aspect-ratio:1; object-fit:contain; }
+body:not([data-screen="welcome"]) header .logo, body:not([data-screen="welcome"]) header h2 { display:none; }
+body:not([data-screen="welcome"]) header h1 { font-size:clamp(18px,3vw,28px); margin:4px 0; }
+body:not([data-screen="welcome"]) header .eyebrow { font-size:9px; }
+@media (orientation:landscape) and (min-width:700px) and (min-height:400px) {
+ main { height:100vh; height:100dvh; display:flex; flex-direction:column; gap:6px; }
+ header { flex:none; }
+ header .logo { width:clamp(38px,8vh,70px); height:clamp(38px,8vh,70px); }
+ header h1 { font-size:clamp(28px,6vh,52px); margin:4px 0; }
+ header h2 { margin:4px 0; font-size:clamp(16px,3vh,24px); }
+ #welcome:not([hidden]) { flex:1; min-height:0; display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:20px; padding:0; }
+ .welcome-art { width:100%; height:100%; max-height:440px; margin:0 auto; }
+ .sample-strip { top:50%; width:clamp(100px,20vh,160px); animation:floatTablet 5s ease-in-out infinite; }
+ .sample-photo { height:auto; aspect-ratio:3/2; }
+ .welcome-copy h2 { font-size:clamp(22px,4vh,36px); }
+ #capture:not([hidden]) { flex:1; min-height:0; display:flex; flex-direction:column; align-items:center; gap:6px; }
+ #stage { flex:0 1 auto; width:min(100%,850px,calc((100dvh - 160px)*1.5)); aspect-ratio:3/2; margin:0 auto; }
+ #stage video { height:100%; }
+ #thumbs { margin:0; gap:10px; }
+ .thumb { width:clamp(48px,10vh,84px); }
+ #progress { font-size:12px; }
+ #resultScreen:not([hidden]) { flex:1; min-height:0; display:flex; flex-direction:column; }
+ #resultScreen h2 { margin:4px 0; font-size:clamp(18px,3vh,28px); }
+ .sparkle { font-size:16px; line-height:1; }
+ .result-grid { flex:1; min-height:0; width:100%; max-width:1000px; grid-template-columns:1fr 1fr; gap:clamp(12px,4vw,48px); margin:4px auto 0; }
+ canvas#result { max-height:calc(100dvh - 165px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); }
+ #delivery { padding:clamp(8px,2vh,18px); }
+ #delivery p { margin:5px 0; }
+ #qr { width:clamp(120px,calc(100dvh - 320px),280px); margin:8px auto; }
+ #status { font-size:13px; margin:4px 0; }
+ #again,#retry { padding:12px 24px; margin:6px; }
+ #timer { margin:4px 0; }
+}
+@keyframes floatTablet { 0%,100% { transform:translate(-50%,-50%) rotate(-7deg); } 50% { transform:translate(-50%,-53%) rotate(-3deg); } }
+@media (prefers-reduced-motion:reduce) { .sample-strip { animation:none!important; transform:translateX(-50%); } }
+@media (prefers-reduced-motion:reduce) and (orientation:landscape) and (min-width:700px) and (min-height:400px) { .sample-strip { transform:translate(-50%,-50%); } }
 </style>
 </head>
-<body>
+<body data-screen="welcome">
 <main>
 
 <header>
@@ -307,15 +352,15 @@ canvas#result {
     <span class="note n2">good times ♡</span>
     <div class="sample-strip">
       <div class="sample-title">HIDEOUT</div>
-      <div class="sample-photo">☺</div>
-      <div class="sample-photo">♡</div>
-      <div class="sample-photo">✦</div>
+      <div class="sample-photo"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17"/><path d="M15 27 Q24 38 33 27 M18 19h1 M29 19h1"/></svg></div>
+      <div class="sample-photo"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 39 L8 23 Q0 9 14 8 Q21 8 24 15 Q30 3 40 10 Q49 21 24 39Z"/></svg></div>
+      <div class="sample-photo"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3 Q26 22 45 24 Q26 26 24 45 Q22 26 3 24 Q22 22 24 3Z"/></svg></div>
       <div class="sample-footer">
         25 DEC 2026
       </div>
     </div>
   </div>
-  <button id="start">MAKE A MEMORY</button>
+  <div class="welcome-copy"><h2>A little Christmas memory.</h2><button id="start">MAKE A MEMORY</button>
   <p class="small">
     3 photos • One little Christmas memory
   </p>
@@ -323,7 +368,7 @@ canvas#result {
     รูปจะถูกอัปโหลดเพื่อให้รับผ่าน QR Code<br>
     ลิงก์สามารถเปิดได้โดยผู้ที่ได้รับลิงก์
   </p>
-  <p id="welcomeError" role="alert"></p>
+  <p id="welcomeError" role="alert"></p></div>
 </section>
 
 <section id="capture" hidden>
@@ -348,7 +393,7 @@ canvas#result {
   <div class="result-grid">
     <div class="paper-area">
       <div class="printer">HIDEOUT MEMORIES</div>
-      <canvas id="result"></canvas>
+      <div class="paper-slot"><canvas id="result"></canvas></div>
     </div>
 
     <div>
@@ -400,6 +445,8 @@ let revealDone = false;
 let qrReady = false;
 let qrFailed = false;
 let session = 0;
+let qrTimeout = null;
+let qrAttempt = 0;
 
 /* Original logo: crop and remove white background */
 async function prepareLogo() {
@@ -459,6 +506,28 @@ async function prepareLogo() {
       throw new Error('Logo crop failed');
     }
 
+    // Remove tiny detached marks only in the bottom-left corner.
+    // Keep the original artwork elsewhere intact.
+    const rowInk = [];
+    for(let y=minY;y<=maxY;y++) {
+      let n=0;
+      for(let x=minX;x<=maxX;x++) if(d[(y*temp.width+x)*4+3]>0) n++;
+      rowInk[y]=n;
+    }
+    const span=maxY-minY+1;
+    for(let y=maxY-1;y>minY+span*.75;y--) {
+      if(rowInk[y]!==0) continue;
+      let count=0, right=minX;
+      for(let yy=y+1;yy<=maxY;yy++) for(let x=minX;x<=maxX;x++) {
+        if(d[(yy*temp.width+x)*4+3]) { count++; right=Math.max(right,x); }
+      }
+      if(count>0 && count<temp.width*temp.height*.003 && right<minX+(maxX-minX)*.3) {
+        for(let yy=y+1;yy<=maxY;yy++) for(let x=minX;x<=maxX;x++) d[(yy*temp.width+x)*4+3]=0;
+        maxY=y-1;
+        while(maxY>minY && !rowInk[maxY]) maxY--;
+        break;
+      }
+    }
     g.putImageData(pixels,0,0);
 
     logo = document.createElement('canvas');
@@ -539,6 +608,8 @@ function reset() {
   if(uploading) return;
 
   session++;
+  clearTimeout(qrTimeout);
+  qrAttempt++;
   clearResetTimer();
   stopCamera();
 
@@ -563,6 +634,7 @@ function reset() {
   $('resultScreen').hidden = true;
   $('capture').hidden = true;
   $('welcome').hidden = false;
+  document.body.dataset.screen = 'welcome';
   $('start').disabled = false;
   $('welcomeError').textContent = '';
   $('timer').textContent = '';
@@ -589,7 +661,7 @@ function drawFrame() {
   c.width = 900;
   c.height = 2050;
 
-  ctx.fillStyle = '#efd8dc';
+  ctx.fillStyle = '#f5e9d5';
   ctx.fillRect(0,0,900,2050);
 
   /* Fine grain, applied before photographs */
@@ -725,6 +797,8 @@ async function shoot() {
   $('start').disabled = true;
   $('welcome').hidden = true;
   $('capture').hidden = false;
+  document.body.dataset.screen = 'capture';
+  window.scrollTo(0,0);
   $('count').textContent = '✧';
   $('progress').textContent = 'GETTING READY';
 
@@ -790,11 +864,14 @@ async function shoot() {
 
     $('capture').hidden = true;
     $('resultScreen').hidden = false;
+    document.body.dataset.screen = 'result';
+    window.scrollTo(0,0);
     $('status').textContent = 'Preparing your memory...';
 
     c.classList.remove('printing');
     void c.offsetWidth;
     c.classList.add('printing');
+    await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
 
     /* Upload and reveal concurrently */
     upload();
@@ -843,6 +920,7 @@ function showReady() {
   $('again').hidden = false;
   $('again').disabled = false;
 
+  $('qr').hidden = !qrReady;
   if(qrReady) {
     $('retry').hidden = true;
     $('status').textContent =
@@ -864,6 +942,8 @@ function loadQR() {
   if(!savedURL) return;
 
   const current = session;
+  const attempt = ++qrAttempt;
+  clearTimeout(qrTimeout);
 
   qrReady = false;
   qrFailed = false;
@@ -872,19 +952,29 @@ function loadQR() {
   $('link').href = savedURL;
 
   $('qr').onload = () => {
-    if(current !== session) return;
+    if(current !== session || attempt !== qrAttempt) return;
+    clearTimeout(qrTimeout);
     qrReady = true;
     showReady();
   };
 
   $('qr').onerror = () => {
-    if(current !== session) return;
+    if(current !== session || attempt !== qrAttempt) return;
+    clearTimeout(qrTimeout);
     qrFailed = true;
     showReady();
   };
 
   $('qr').removeAttribute('src');
 
+  qrTimeout = setTimeout(()=>{
+    if(current !== session || attempt !== qrAttempt) return;
+    qrAttempt++;
+    $('qr').onload = $('qr').onerror = null;
+    $('qr').removeAttribute('src');
+    qrFailed = true;
+    showReady();
+  },20000);
   $('qr').src =
     'https://quickchart.io/qr?size=300&text='+
     encodeURIComponent(savedURL);
@@ -904,8 +994,11 @@ async function upload() {
   $('again').hidden = true;
   $('status').textContent = 'Uploading your memory...';
 
+  const controller = new AbortController();
+  const timeout = setTimeout(()=>controller.abort(),30000);
   try {
     const response = await fetch(API,{
+      signal:controller.signal,
       method:'POST',
       headers:{
         'Content-Type':'text/plain;charset=UTF-8'
@@ -940,11 +1033,12 @@ async function upload() {
   } catch(e) {
     $('status').textContent =
       'Your photo is safe on this screen. '+
-      'Upload failed: '+e.message;
+      'Upload failed: '+(e.name==='AbortError'?'Timed out. Please try again.':e.message);
 
     $('retry').hidden = false;
 
   } finally {
+    clearTimeout(timeout);
     uploading = false;
     showReady();
   }
