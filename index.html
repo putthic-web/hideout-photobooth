@@ -4,81 +4,382 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HIDEOUT Photo Booth V1.1</title>
+<title>HIDEOUT DECEMBEER — Photo Booth V2.0</title>
 <style>
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  background: #f1d9dc;
-  color: #813c49;
-  font-family: system-ui, sans-serif;
-  text-align: center;
+:root {
+  --pink:#efd8dc;
+  --wine:#803c49;
+  --cream:#f5e9d5;
+  --green:#a5b29e;
 }
-main { max-width: 650px; margin: auto; padding: 24px; }
-h1 { letter-spacing: 5px; margin: 10px; }
-h2 { font-family: Georgia; font-style: italic; }
-video {
-  width: 100%;
-  aspect-ratio: 3/2;
-  object-fit: cover;
-  border-radius: 18px;
-  transform: scaleX(-1);
-  background: #333;
+* { box-sizing:border-box; }
+[hidden] { display:none!important; }
+body {
+  margin:0;
+  background:var(--pink);
+  color:var(--wine);
+  font-family:system-ui,sans-serif;
+  text-align:center;
+  min-height:100dvh;
+}
+main {
+  max-width:1100px;
+  margin:auto;
+  padding:24px;
+}
+h1,h2,p { margin:10px 0; }
+h1 {
+  font-family:Georgia,serif;
+  font-size:clamp(32px,6vw,64px);
+  letter-spacing:3px;
+}
+h2 {
+  font-family:Georgia,serif;
+  font-style:italic;
+  font-weight:normal;
+}
+.eyebrow {
+  font-size:11px;
+  letter-spacing:4px;
 }
 button {
-  border: 0;
-  border-radius: 30px;
-  padding: 18px 30px;
-  background: #813c49;
-  color: white;
-  font-size: 18px;
-  margin: 8px;
+  border:0;
+  border-radius:40px;
+  padding:16px 30px;
+  background:var(--wine);
+  color:var(--cream);
+  font-size:16px;
+  font-weight:bold;
+  cursor:pointer;
+  margin:8px;
 }
-button:disabled { opacity: .5; }
-#stage { position: relative; }
+button:disabled { opacity:.45; }
+a { color:inherit; }
+.logo {
+  width:85px;
+  height:85px;
+  object-fit:contain;
+}
+#welcome { padding:10px 0; }
+.welcome-art {
+  position:relative;
+  height:320px;
+  max-width:420px;
+  margin:20px auto;
+}
+.sample-strip {
+  position:absolute;
+  left:50%;
+  top:12px;
+  width:130px;
+  padding:9px;
+  background:var(--cream);
+  box-shadow:4px 8px 18px #803c4930;
+  animation:float 5s ease-in-out infinite;
+}
+.sample-photo {
+  height:67px;
+  margin:6px 0;
+  background:var(--green);
+  display:grid;
+  place-items:center;
+  color:white;
+  font-size:28px;
+}
+.sample-photo:nth-child(3) {
+  background:#b0a1b6;
+}
+.sample-photo:nth-child(4) {
+  background:#c4ae98;
+}
+.sample-title {
+  font-family:Georgia,serif;
+  font-weight:bold;
+}
+.sample-footer { font-size:8px; }
+.star {
+  position:absolute;
+  font-size:32px;
+  animation:twinkle 3s infinite alternate;
+}
+.s1 { left:13%;top:20%; }
+.s2 { right:12%;top:65%;animation-delay:1s; }
+.note {
+  position:absolute;
+  font-family:cursive;
+  font-style:italic;
+}
+.n1 { right:3%;top:25%;transform:rotate(12deg); }
+.n2 { left:4%;bottom:15%;transform:rotate(-12deg); }
+#start { animation:breathe 3s infinite; }
+#stage {
+  position:relative;
+  max-width:850px;
+  margin:18px auto;
+  overflow:hidden;
+  border-radius:18px;
+  background:#333;
+}
+video {
+  display:block;
+  width:100%;
+  aspect-ratio:3/2;
+  object-fit:cover;
+  transform:scaleX(-1);
+}
 #count {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  color: white;
-  font-size: 100px;
-  pointer-events: none;
-  text-shadow: 0 2px 12px #333;
+  position:absolute;
+  right:16px;
+  top:16px;
+  width:76px;
+  height:76px;
+  border:2px solid var(--cream);
+  border-radius:50%;
+  background:#803c49df;
+  color:white;
+  display:grid;
+  place-items:center;
+  font-size:42px;
+  font-weight:bold;
 }
-canvas { max-width: 100%; max-height: 65vh; }
-#qr { width: 230px; max-width: 100%; }
-a { color: inherit; }
-[hidden] { display: none !important; }
+#pose {
+  position:absolute;
+  bottom:18px;
+  left:0;
+  right:0;
+  color:white;
+  font:italic 24px Georgia,serif;
+  text-shadow:0 2px 8px #333;
+}
+#flash {
+  position:absolute;
+  inset:0;
+  background:white;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .18s;
+}
+#thumbs {
+  display:flex;
+  justify-content:center;
+  gap:12px;
+  margin:15px auto;
+}
+.thumb {
+  width:84px;
+  aspect-ratio:3/2;
+  border:1px dashed var(--wine);
+  border-radius:6px;
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+}
+.thumb img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+.result-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  align-items:center;
+  gap:28px;
+  max-width:850px;
+  margin:20px auto;
+}
+.paper-area {
+  position:relative;
+  overflow:hidden;
+  padding:0 10px 15px;
+}
+.printer {
+  position:relative;
+  z-index:2;
+  height:28px;
+  border-radius:8px;
+  background:var(--wine);
+  color:var(--cream);
+  font-size:8px;
+  letter-spacing:3px;
+  padding-top:5px;
+}
+.printer:after {
+  content:"";
+  position:absolute;
+  bottom:4px;
+  left:10%;
+  width:80%;
+  height:4px;
+  border-radius:4px;
+  background:#42252c;
+}
+canvas#result {
+  display:block;
+  max-width:100%;
+  max-height:62vh;
+  width:auto;
+  height:auto;
+  margin:auto;
+  box-shadow:3px 6px 15px #803c4930;
+}
+.printing {
+  animation:print 2.6s cubic-bezier(.2,.65,.3,1) both;
+}
+#delivery {
+  background:#ffffff85;
+  border-radius:18px;
+  padding:20px;
+}
+#qr {
+  display:block;
+  width:260px;
+  max-width:100%;
+  margin:15px auto;
+  background:white;
+  padding:8px;
+  border-radius:8px;
+}
+#timer {
+  font-size:13px;
+  font-variant-numeric:tabular-nums;
+}
+#status {
+  line-height:1.6;
+  overflow-wrap:anywhere;
+}
+.small { font-size:12px; }
+.sparkle {
+  font-size:24px;
+  animation:twinkle 2s infinite alternate;
+}
+@keyframes float {
+  0%,100% {
+    transform:translate(-50%,0) rotate(-7deg);
+  }
+  50% {
+    transform:translate(-50%,-9px) rotate(-3deg);
+  }
+}
+@keyframes twinkle {
+  from { opacity:.35;transform:scale(.8); }
+  to { opacity:1;transform:scale(1.1); }
+}
+@keyframes breathe {
+  0%,100% { box-shadow:0 0 0 0 #803c4910; }
+  50% { box-shadow:0 0 0 8px #803c4915; }
+}
+@keyframes print {
+  from { clip-path:inset(0 0 100% 0); }
+  to { clip-path:inset(0 0 0 0); }
+}
+@media(max-width:650px),
+       (orientation:portrait) {
+  main { padding:16px; }
+  .result-grid {
+    grid-template-columns:1fr;
+    gap:15px;
+  }
+  canvas#result { max-height:48vh; }
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*:before,*:after {
+    animation:none!important;
+    transition:none!important;
+  }
+}
 </style>
 </head>
 <body>
 <main>
-<h1>HIDEOUT</h1>
-<h2>DECEMBEER</h2>
-<p>Believe in the Brewtiful</p>
 
-<div id="stage">
-  <video id="video" autoplay playsinline muted></video>
-  <div id="count"></div>
-</div>
+<header>
+  <img id="brandLogo" class="logo" alt="Hideout" hidden>
+  <div class="eyebrow">HIDEOUT PRESENTS</div>
+  <h1>DECEMBEER</h1>
+  <h2>Believe in the Brewtiful</h2>
+</header>
 
-<canvas id="result" hidden></canvas>
-<p id="status">Make a little memory.</p>
+<section id="welcome">
+  <div class="welcome-art">
+    <span class="star s1">✧</span>
+    <span class="star s2">✦</span>
+    <span class="note n1">jingle beers!</span>
+    <span class="note n2">good times ♡</span>
+    <div class="sample-strip">
+      <div class="sample-title">HIDEOUT</div>
+      <div class="sample-photo">☺</div>
+      <div class="sample-photo">♡</div>
+      <div class="sample-photo">✦</div>
+      <div class="sample-footer">
+        25 DEC 2026
+      </div>
+    </div>
+  </div>
+  <button id="start">MAKE A MEMORY</button>
+  <p class="small">
+    3 photos • One little Christmas memory
+  </p>
+  <p class="small">
+    รูปจะถูกอัปโหลดเพื่อให้รับผ่าน QR Code<br>
+    ลิงก์สามารถเปิดได้โดยผู้ที่ได้รับลิงก์
+  </p>
+  <p id="welcomeError" role="alert"></p>
+</section>
 
-<button id="start">START PHOTO</button>
-<button id="test">TEST MODE</button>
-<button id="save" hidden>GET YOUR PHOTO</button>
-<button id="again" hidden>NEW SESSION</button>
+<section id="capture" hidden>
+  <div id="stage">
+    <video id="video" autoplay playsinline muted></video>
+    <div id="count">✧</div>
+    <div id="pose">Get ready!</div>
+    <div id="flash"></div>
+  </div>
+  <div id="progress">GETTING READY</div>
+  <div id="thumbs">
+    <div class="thumb" id="thumb0">01</div>
+    <div class="thumb" id="thumb1">02</div>
+    <div class="thumb" id="thumb2">03</div>
+  </div>
+</section>
 
-<div id="delivery" hidden>
-  <img id="qr" alt="Scan to receive photo">
-  <p><a id="link" target="_blank"
-    rel="noopener noreferrer">Open photo</a></p>
-</div>
+<section id="resultScreen" hidden>
+  <h2>Made at Hideout, with love.</h2>
+  <div class="sparkle">✧ ♡ ✦</div>
+
+  <div class="result-grid">
+    <div class="paper-area">
+      <div class="printer">HIDEOUT MEMORIES</div>
+      <canvas id="result"></canvas>
+    </div>
+
+    <div>
+      <p id="status" role="status"></p>
+
+      <div id="delivery" hidden>
+        <strong>SCAN TO SAVE</strong>
+        <p>สแกน QR เพื่อรับรูปของคุณ</p>
+        <img id="qr" alt="Scan to receive photo">
+        <a id="link" target="_blank"
+           rel="noopener noreferrer">
+          OPEN PHOTO
+        </a>
+        <p class="small">
+          กรุณาบันทึกรูปก่อน<br>
+          05:00 น. วันที่ 26 ธ.ค. 2026
+        </p>
+      </div>
+
+      <button id="retry" hidden>TRY AGAIN</button>
+      <button id="again" hidden>NEXT MEMORY →</button>
+      <p id="timer"></p>
+    </div>
+  </div>
+</section>
+
 </main>
 
 <script>
+'use strict';
+
 const API =
 'https://script.google.com/macros/s/AKfycbxv9bCExqWa-LCWImttOahPO9c56YB6WZqqZbmJuDRNR3CGcGQgFb6NAO9aXPCh2zqg/exec';
 
@@ -86,176 +387,575 @@ const $ = id => document.getElementById(id);
 const v = $('video');
 const c = $('result');
 const ctx = c.getContext('2d');
-const sleep = ms => new Promise(r => setTimeout(r, ms));
+const sleep = ms => new Promise(r => setTimeout(r,ms));
 
 let stream = null;
+let audio = null;
+let logo = null;
+let busy = false;
+let uploading = false;
+let resetTimer = null;
+let savedURL = null;
+let revealDone = false;
+let qrReady = false;
+let qrFailed = false;
+let session = 0;
+
+/* Original logo: crop and remove white background */
+async function prepareLogo() {
+  try {
+    const img = new Image();
+    img.src = './hideout-logo.jpg';
+
+    await new Promise((resolve,reject) => {
+      img.onload = resolve;
+      img.onerror = reject;
+      if(img.complete && img.naturalWidth) resolve();
+    });
+
+    const temp = document.createElement('canvas');
+    temp.width = img.naturalWidth;
+    temp.height = img.naturalHeight;
+
+    const g = temp.getContext('2d');
+    g.drawImage(img,0,0);
+
+    const pixels = g.getImageData(
+      0,0,temp.width,temp.height
+    );
+    const d = pixels.data;
+
+    let minX = temp.width;
+    let minY = temp.height;
+    let maxX = 0;
+    let maxY = 0;
+
+    for(let y=0;y<temp.height;y++) {
+      for(let x=0;x<temp.width;x++) {
+        const i = (y*temp.width+x)*4;
+        const low = Math.min(d[i],d[i+1],d[i+2]);
+        const high = Math.max(d[i],d[i+1],d[i+2]);
+
+        if(high-low < 35 && low > 150) {
+          d[i+3] = 0;
+          continue;
+        }
+
+        if(low > 220) {
+          d[i+3] = 0;
+          continue;
+        }
+
+        if(high-low > 35 && low < 170) {
+          minX = Math.min(minX,x);
+          minY = Math.min(minY,y);
+          maxX = Math.max(maxX,x);
+          maxY = Math.max(maxY,y);
+        }
+      }
+    }
+
+    if(maxX <= minX || maxY <= minY) {
+      throw new Error('Logo crop failed');
+    }
+
+    g.putImageData(pixels,0,0);
+
+    logo = document.createElement('canvas');
+    logo.width = maxX-minX+1;
+    logo.height = maxY-minY+1;
+
+    logo.getContext('2d').drawImage(
+      temp,minX,minY,logo.width,logo.height,
+      0,0,logo.width,logo.height
+    );
+
+    $('brandLogo').src = logo.toDataURL('image/png');
+    $('brandLogo').hidden = false;
+
+  } catch(e) {
+    console.warn('Logo unavailable',e);
+  }
+}
+
+const logoReady = prepareLogo();
+
+/* Optional shutter sound: never block capture */
+function initAudio() {
+  try {
+    const AC = window.AudioContext ||
+               window.webkitAudioContext;
+    if(!AC) return;
+    if(!audio) audio = new AC();
+    audio.resume().catch(()=>{});
+  } catch(e) {}
+}
+
+function shutter() {
+  try {
+    if(!audio || audio.state !== 'running') return;
+
+    const length = Math.floor(audio.sampleRate*.09);
+    const buffer = audio.createBuffer(
+      1,length,audio.sampleRate
+    );
+    const data = buffer.getChannelData(0);
+
+    for(let i=0;i<length;i++) {
+      data[i] = (Math.random()*2-1) *
+                Math.exp(-i/(length*.12));
+    }
+
+    const source = audio.createBufferSource();
+    const filter = audio.createBiquadFilter();
+    const gain = audio.createGain();
+
+    source.buffer = buffer;
+    filter.type = 'bandpass';
+    filter.frequency.value = 1600;
+    gain.gain.value = .18;
+
+    source.connect(filter);
+    filter.connect(gain);
+    gain.connect(audio.destination);
+    source.start();
+  } catch(e) {}
+}
 
 function stopCamera() {
-  if (stream) stream.getTracks().forEach(t => t.stop());
+  if(stream) stream.getTracks().forEach(t=>t.stop());
   stream = null;
   v.srcObject = null;
 }
 
-function reset() {
-  stopCamera();
-  c.width = 1;
-  c.height = 1;
-  c.hidden = true;
-  $('stage').hidden = false;
-  $('count').textContent = '';
-  $('delivery').hidden = true;
-  $('qr').removeAttribute('src');
-  $('link').removeAttribute('href');
-  $('save').hidden = true;
-  $('again').hidden = true;
-  $('start').hidden = false;
-  $('test').hidden = false;
-  $('status').textContent = 'Make a little memory.';
-}
-
-async function shoot(test) {
-  $('start').hidden = true;
-  $('test').hidden = true;
-
-  try {
-    if (!test) {
-      stream = await navigator.mediaDevices.getUserMedia({
-        video: {
-          facingMode: 'user',
-          width: { ideal: 1280 },
-          height: { ideal: 960 }
-        },
-        audio: false
-      });
-      v.srcObject = stream;
-      await v.play();
-
-      for (let i = 0; i < 50 && !v.videoWidth; i++) {
-        await sleep(100);
-      }
-      if (!v.videoWidth) throw new Error('Camera not ready');
-    }
-
-    c.width = 900;
-    c.height = 2050;
-
-    ctx.fillStyle = '#f1d9dc';
-    ctx.fillRect(0, 0, 900, 2050);
-
-    ctx.fillStyle = '#813c49';
-    ctx.textAlign = 'center';
-    ctx.font = 'bold 64px Georgia';
-    ctx.fillText('HIDEOUT', 450, 85);
-    ctx.font = '32px Georgia';
-    ctx.fillText('DECEMBEER', 450, 130);
-
-    for (let i = 0; i < 3; i++) {
-      for (let n = 5; n > 0; n--) {
-        $('count').textContent = n;
-        $('status').textContent = 'Photo ' + (i + 1) + ' / 3';
-        await sleep(1000);
-      }
-
-      const y = 160 + 580 * i;
-
-      if (test) {
-        ctx.fillStyle = ['#a5b5a0','#c9ad99','#b4a3b6'][i];
-        ctx.fillRect(45, y, 810, 540);
-        ctx.fillStyle = 'white';
-        ctx.font = '40px sans-serif';
-        ctx.fillText('TEST PHOTO ' + (i + 1), 450, y + 280);
-      } else {
-        const w = v.videoWidth;
-        const h = v.videoHeight;
-        const sw = Math.min(w, h * 1.5);
-        const sh = sw / 1.5;
-
-        ctx.save();
-        ctx.translate(855, y);
-        ctx.scale(-1, 1);
-        ctx.drawImage(
-          v, (w-sw)/2, (h-sh)/2, sw, sh,
-          0, 0, 810, 540
-        );
-        ctx.restore();
-      }
-
-      $('count').textContent = '✦';
-      await sleep(300);
-    }
-
-    ctx.fillStyle = '#813c49';
-    ctx.font = 'italic 38px Georgia';
-    ctx.fillText('Believe in the Brewtiful', 450, 1940);
-    ctx.font = '28px sans-serif';
-    ctx.fillText('25 DEC 2026', 450, 1995);
-
-    stopCamera();
-    $('count').textContent = '';
-    $('stage').hidden = true;
-    c.hidden = false;
-    $('save').hidden = false;
-    $('again').hidden = false;
-    $('status').textContent = 'Your memories are ready!';
-
-  } catch (e) {
-    reset();
-    $('status').textContent = e.message;
+function clearResetTimer() {
+  if(resetTimer !== null) {
+    clearInterval(resetTimer);
+    resetTimer = null;
   }
 }
 
-async function upload() {
-  $('save').disabled = true;
-  $('again').disabled = true;
-  $('status').textContent = 'Uploading...';
+function reset() {
+  if(uploading) return;
+
+  session++;
+  clearResetTimer();
+  stopCamera();
+
+  busy = false;
+  savedURL = null;
+  revealDone = false;
+  qrReady = false;
+  qrFailed = false;
+
+  c.width = 1;
+  c.height = 1;
+  c.classList.remove('printing');
+
+  $('qr').onload = null;
+  $('qr').onerror = null;
+  $('qr').removeAttribute('src');
+  $('link').removeAttribute('href');
+
+  $('delivery').hidden = true;
+  $('retry').hidden = true;
+  $('again').hidden = true;
+  $('resultScreen').hidden = true;
+  $('capture').hidden = true;
+  $('welcome').hidden = false;
+  $('start').disabled = false;
+  $('welcomeError').textContent = '';
+  $('timer').textContent = '';
+  $('status').textContent = '';
+  $('flash').style.opacity = '0';
+
+  for(let i=0;i<3;i++) {
+    $('thumb'+i).textContent = '0'+(i+1);
+  }
+}
+
+/* Approved photo-strip artwork */
+function star(x,y,r) {
+  ctx.beginPath();
+  ctx.moveTo(x,y-r);
+  ctx.quadraticCurveTo(x+2,y-2,x+r,y);
+  ctx.quadraticCurveTo(x+2,y+2,x,y+r);
+  ctx.quadraticCurveTo(x-2,y+2,x-r,y);
+  ctx.quadraticCurveTo(x-2,y-2,x,y-r);
+  ctx.fill();
+}
+
+function drawFrame() {
+  c.width = 900;
+  c.height = 2050;
+
+  ctx.fillStyle = '#efd8dc';
+  ctx.fillRect(0,0,900,2050);
+
+  /* Fine grain, applied before photographs */
+  let seed = 20261225;
+
+  function rand() {
+    seed = (Math.imul(seed,1664525)+1013904223)>>>0;
+    return seed/4294967296;
+  }
+
+  for(let i=0;i<26000;i++) {
+    ctx.fillStyle = i%2
+      ? 'rgba(128,60,73,.055)'
+      : 'rgba(255,255,255,.24)';
+
+    ctx.fillRect(
+      rand()*900,rand()*2050,
+      1+rand()*2,1+rand()*2
+    );
+  }
+
+  ctx.fillStyle = '#803c49';
+  ctx.textAlign = 'center';
+  ctx.font = 'bold 64px Georgia';
+  ctx.fillText('HIDEOUT',450,82);
+
+  ctx.font = '32px Georgia';
+  ctx.fillText('D E C E M B E E R',450,128);
+
+  /* Decorative details in margins */
+  star(22,150,15);
+  star(878,730,15);
+  star(22,1310,15);
+  star(878,1880,15);
+
+  ctx.font = 'italic 23px Georgia';
+  ctx.textAlign = 'left';
+  ctx.fillText('jingle beers!',65,727);
+
+  ctx.textAlign = 'right';
+  ctx.fillText(
+    'all I want for Christmas is brew',
+    835,1307
+  );
+
+  ctx.textAlign = 'center';
+  ctx.font = '18px sans-serif';
+  ctx.fillText(
+    'GOOD TIMES • GOOD MEMORIES',
+    450,1901
+  );
+
+  ctx.font = 'italic 38px Georgia';
+  ctx.fillText(
+    'Believe in the Brewtiful',450,1950
+  );
+
+  ctx.font = '28px sans-serif';
+  ctx.fillText('25 DEC 2026',450,2005);
+
+  if(logo) {
+    const scale = Math.min(
+      95/logo.width,105/logo.height
+    );
+
+    ctx.drawImage(
+      logo,785,1925,
+      logo.width*scale,logo.height*scale
+    );
+  }
+
+  /* Small festive line-art */
+  ctx.strokeStyle = '#a5b29e';
+  ctx.lineWidth = 4;
+  ctx.lineCap = 'round';
+
+  for(const x of [30,870]) {
+    ctx.beginPath();
+    ctx.moveTo(x,15);
+    ctx.quadraticCurveTo(
+      x===30?65:835,45,
+      x===30?100:800,12
+    );
+    ctx.stroke();
+  }
+}
+
+/* Preserve V1.1 capture geometry and mirror */
+function capturePhoto(i) {
+  const y = 160+580*i;
+  const w = v.videoWidth;
+  const h = v.videoHeight;
+
+  if(!w || !h) throw new Error('Camera not ready');
+
+  const sw = Math.min(w,h*1.5);
+  const sh = sw/1.5;
+
+  ctx.save();
+  ctx.translate(855,y);
+  ctx.scale(-1,1);
+
+  ctx.drawImage(
+    v,(w-sw)/2,(h-sh)/2,sw,sh,
+    0,0,810,540
+  );
+
+  ctx.restore();
+
+  const thumbnail = document.createElement('canvas');
+  thumbnail.width = 180;
+  thumbnail.height = 120;
+
+  thumbnail.getContext('2d').drawImage(
+    c,45,y,810,540,0,0,180,120
+  );
+
+  const img = document.createElement('img');
+  img.src = thumbnail.toDataURL('image/jpeg',.8);
+  img.alt = 'Photo '+(i+1);
+
+  $('thumb'+i).replaceChildren(img);
+}
+
+async function shoot() {
+  if(busy) return;
+
+  busy = true;
+  const current = ++session;
+
+  initAudio();
+
+  $('start').disabled = true;
+  $('welcome').hidden = true;
+  $('capture').hidden = false;
+  $('count').textContent = '✧';
+  $('progress').textContent = 'GETTING READY';
 
   try {
-    const response = await fetch(API, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'text/plain;charset=UTF-8'
+    if(!navigator.mediaDevices?.getUserMedia) {
+      throw new Error('Please open this page in Safari or Chrome.');
+    }
+
+    stream = await navigator.mediaDevices.getUserMedia({
+      video:{
+        facingMode:'user',
+        width:{ideal:1280},
+        height:{ideal:960}
       },
-      credentials: 'omit',
-      redirect: 'follow',
-      body: JSON.stringify({
-        action: 'savePhoto',
-        data: c.toDataURL('image/jpeg', 0.85)
+      audio:false
+    });
+
+    v.srcObject = stream;
+    await v.play();
+
+    for(let i=0;i<50&&!v.videoWidth;i++) {
+      await sleep(100);
+    }
+
+    if(!v.videoWidth) {
+      throw new Error('Camera not ready');
+    }
+
+    await logoReady;
+    drawFrame();
+
+    const poses = [
+      'Smile!',
+      'Strike a pose!',
+      'One last memory!'
+    ];
+
+    for(let i=0;i<3;i++) {
+      $('pose').textContent = poses[i];
+      $('progress').textContent =
+        'PHOTO 0'+(i+1)+' / 03';
+
+      for(let n=3;n>0;n--) {
+        $('count').textContent = n;
+        await sleep(1000);
+
+        if(current !== session) return;
+      }
+
+      capturePhoto(i);
+      shutter();
+
+      $('count').textContent = '✦';
+      $('flash').style.opacity = '.9';
+
+      await sleep(160);
+      $('flash').style.opacity = '0';
+
+      await sleep(450);
+    }
+
+    stopCamera();
+
+    $('capture').hidden = true;
+    $('resultScreen').hidden = false;
+    $('status').textContent = 'Preparing your memory...';
+
+    c.classList.remove('printing');
+    void c.offsetWidth;
+    c.classList.add('printing');
+
+    /* Upload and reveal concurrently */
+    upload();
+
+    await sleep(2600);
+
+    if(current !== session) return;
+
+    revealDone = true;
+    showReady();
+
+  } catch(e) {
+    stopCamera();
+    reset();
+
+    $('welcomeError').textContent =
+      'Camera error: '+e.message;
+  }
+}
+
+/* Reset only after successful QR and reveal */
+function startResetTimer() {
+  if(resetTimer !== null) return;
+
+  const deadline = Date.now()+60000;
+
+  function tick() {
+    const left = Math.max(
+      0,Math.ceil((deadline-Date.now())/1000)
+    );
+
+    $('timer').textContent =
+      'Next session in '+left+' seconds';
+
+    if(left===0) reset();
+  }
+
+  resetTimer = setInterval(tick,250);
+  tick();
+}
+
+function showReady() {
+  if(!revealDone || !savedURL) return;
+
+  $('delivery').hidden = false;
+  $('again').hidden = false;
+  $('again').disabled = false;
+
+  if(qrReady) {
+    $('retry').hidden = true;
+    $('status').textContent =
+      'Your Christmas memory is ready!';
+    startResetTimer();
+
+  } else if(qrFailed) {
+    $('status').textContent =
+      'QR unavailable. Open Photo or try again.';
+    $('retry').hidden = false;
+
+  } else {
+    $('status').textContent =
+      'Preparing your QR code...';
+  }
+}
+
+function loadQR() {
+  if(!savedURL) return;
+
+  const current = session;
+
+  qrReady = false;
+  qrFailed = false;
+  $('retry').hidden = true;
+
+  $('link').href = savedURL;
+
+  $('qr').onload = () => {
+    if(current !== session) return;
+    qrReady = true;
+    showReady();
+  };
+
+  $('qr').onerror = () => {
+    if(current !== session) return;
+    qrFailed = true;
+    showReady();
+  };
+
+  $('qr').removeAttribute('src');
+
+  $('qr').src =
+    'https://quickchart.io/qr?size=300&text='+
+    encodeURIComponent(savedURL);
+}
+
+/* Preserve V1.1 upload method */
+async function upload() {
+  if(uploading) return;
+
+  if(savedURL) {
+    loadQR();
+    return;
+  }
+
+  uploading = true;
+  $('retry').hidden = true;
+  $('again').hidden = true;
+  $('status').textContent = 'Uploading your memory...';
+
+  try {
+    const response = await fetch(API,{
+      method:'POST',
+      headers:{
+        'Content-Type':'text/plain;charset=UTF-8'
+      },
+      credentials:'omit',
+      redirect:'follow',
+      body:JSON.stringify({
+        action:'savePhoto',
+        data:c.toDataURL('image/jpeg',0.85)
       })
     });
 
-    if (!response.ok) {
-      throw new Error('HTTP ' + response.status);
+    if(!response.ok) {
+      throw new Error('HTTP '+response.status);
     }
 
     const result = await response.json();
 
-    if (!result.ok || !result.url) {
+    if(!result.ok || !result.url) {
       throw new Error(result.error || 'Upload failed');
     }
 
-    $('link').href = result.url;
-    $('qr').src =
-      'https://quickchart.io/qr?size=300&text=' +
-      encodeURIComponent(result.url);
+    const url = new URL(result.url);
 
-    $('delivery').hidden = false;
-    $('save').hidden = true;
+    if(url.protocol !== 'https:') {
+      throw new Error('Invalid photo URL');
+    }
+
+    savedURL = url.href;
+    loadQR();
+
+  } catch(e) {
     $('status').textContent =
-      'Scan to save your photo before tomorrow morning.';
+      'Your photo is safe on this screen. '+
+      'Upload failed: '+e.message;
 
-  } catch (e) {
-    $('status').textContent = 'Upload error: ' + e.message;
+    $('retry').hidden = false;
+
   } finally {
-    $('save').disabled = false;
-    $('again').disabled = false;
+    uploading = false;
+    showReady();
   }
 }
 
-$('start').onclick = () => shoot(false);
-$('test').onclick = () => shoot(true);
-$('save').onclick = upload;
+$('start').onclick = shoot;
+$('retry').onclick = upload;
 $('again').onclick = reset;
-window.addEventListener('pagehide', stopCamera);
+
+window.addEventListener('pagehide',stopCamera);
+
 </script>
 </body>
 </html>
